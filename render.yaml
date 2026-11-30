@@ -1,0 +1,11 @@
+# One-click deploy on Render (https://render.com) — free web service.
+# Push this /server folder to a GitHub repo, then "New + > Blueprint" and point it here.
+services:
+  - type: web
+    name: fish-feast-server
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    autoDeploy: true
